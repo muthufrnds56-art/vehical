@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('About Us')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <h2 class="mb-4">About Vehicle Rental Management System</h2>
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body p-4">
+                        <h5 class="text-primary">Our Mission</h5>
+                        <p>Vehicle Rental Management System is a comprehensive web-based platform designed to simplify the process of renting vehicles. Our mission is to provide a seamless, secure, and efficient vehicle rental experience for customers while empowering administrators with powerful management tools.</p>
+
+                        <h5 class="text-primary mt-4">Key Features</h5>
+                        <ul>
+                            <li>Wide range of vehicles: Cars, SUVs, Sedans, Bikes, Scooters, Vans, and Luxury vehicles</li>
+                            <li>Real-time vehicle availability checking</li>
+                            <li>Secure online booking and payment</li>
+                            <li>Role-based access for Customers, Staff, and Administrators</li>
+                            <li>Comprehensive admin dashboard with reports and analytics</li>
+                            <li>Vehicle maintenance tracking</li>
+                            <li>Invoice generation</li>
+                        </ul>
+
+                        <h5 class="text-primary mt-4">Technology Stack</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>Frontend:</strong> HTML5, CSS3, JavaScript, Bootstrap 5, Thymeleaf</p>
+                                <p><strong>Backend:</strong> Java 17, Spring Boot, Spring MVC, Spring Data JPA</p>
+                            </div>
+                            <div class="col-md-6">
+                                <p><strong>Database:</strong> MySQL 8</p>
+                                <p><strong>Security:</strong> Spring Security with BCrypt</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

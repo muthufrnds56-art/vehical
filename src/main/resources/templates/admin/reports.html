@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Reports')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-4">
+        <h2 class="mb-4"><i class="bi bi-graph-up me-2"></i>Reports</h2>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card bg-primary text-white shadow-sm">
+                    <div class="card-body text-center">
+                        <h6>Total Vehicles</h6>
+                        <h3 th:text="${totalVehicles}">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success text-white shadow-sm">
+                    <div class="card-body text-center">
+                        <h6>Available</h6>
+                        <h3 th:text="${availableVehicles}">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning text-dark shadow-sm">
+                    <div class="card-body text-center">
+                        <h6>Rented</h6>
+                        <h3 th:text="${rentedVehicles}">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-danger text-white shadow-sm">
+                    <div class="card-body text-center">
+                        <h6>Maintenance</h6>
+                        <h3 th:text="${maintenanceVehicles}">0</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Rental Report</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Total Rentals:</div>
+                            <div class="col-6 fw-bold" th:text="${totalRentals}">0</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Active Rentals:</div>
+                            <div class="col-6 fw-bold text-primary" th:text="${activeRentals}">0</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Completed:</div>
+                            <div class="col-6 fw-bold text-success" th:text="${completedRentals}">0</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Cancelled:</div>
+                            <div class="col-6 fw-bold text-danger" th:text="${cancelledRentals}">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0">Revenue Report</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Total Revenue:</div>
+                            <div class="col-6 fw-bold text-success"><i class="bi bi-currency-rupee"></i><span th:text="${totalRevenue}">0</span></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Total Customers:</div>
+                            <div class="col-6 fw-bold" th:text="${totalCustomers}">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Vehicle Details')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-5">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-sm mb-4">
+                    <img th:src="${vehicle.imageUrl}" class="card-img-top" alt="Vehicle" style="max-height: 400px; object-fit: cover;">
+                    <div class="card-body">
+                        <h2 class="card-title" th:text="${vehicle.vehicleName}">Vehicle Name</h2>
+                        <p class="text-muted" th:text="${vehicle.brand + ' ' + vehicle.model}">Brand Model</p>
+                        <p th:text="${vehicle.description}">Description</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h4 class="text-primary mb-3">
+                            <i class="bi bi-currency-rupee"></i><span th:text="${vehicle.rentPerDay}">0</span>
+                            <small class="text-muted">/day</small>
+                        </h4>
+                        <hr>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Type:</div>
+                            <div class="col-6 fw-bold" th:text="${vehicle.vehicleType}">Type</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Fuel:</div>
+                            <div class="col-6 fw-bold" th:text="${vehicle.fuelType}">Fuel</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Transmission:</div>
+                            <div class="col-6 fw-bold" th:text="${vehicle.transmission}">Transmission</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Seats:</div>
+                            <div class="col-6 fw-bold" th:text="${vehicle.seatingCapacity}">5</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Location:</div>
+                            <div class="col-6 fw-bold" th:text="${vehicle.location}">Location</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Security Deposit:</div>
+                            <div class="col-6 fw-bold"><i class="bi bi-currency-rupee"></i><span th:text="${vehicle.securityDeposit}">0</span></div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6 text-muted">Status:</div>
+                            <div class="col-6">
+                                <span class="badge" th:classappend="${vehicle.status.name() == 'AVAILABLE' ? 'bg-success' : 'bg-danger'}"
+                                      th:text="${vehicle.status}">Status</span>
+                            </div>
+                        </div>
+                        <hr>
+                        <a th:href="@{/customer/book/{id}(id=${vehicle.vehicleId})}" class="btn btn-primary w-100 mb-2"
+                           sec:authorize="hasRole('CUSTOMER')"
+                           th:classappend="${vehicle.status.name() != 'AVAILABLE' ? 'disabled' : ''}">
+                            <i class="bi bi-calendar-check me-2"></i>Book Now
+                        </a>
+                        <a th:href="@{/vehicles}" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Vehicles
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

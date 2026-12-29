@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Invoice')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-receipt me-2"></i>Invoice</h2>
+            <button class="btn btn-primary" onclick="window.print()">
+                <i class="bi bi-printer me-2"></i>Print Invoice
+            </button>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-5" id="invoice">
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <h3 class="text-primary"><i class="bi bi-car-front-fill me-2"></i>Vehicle Rental System</h3>
+                        <p class="text-muted mb-0">123, Tech Park, Bangalore</p>
+                        <p class="text-muted mb-0">info@vehiclerental.com</p>
+                    </div>
+                    <div class="col-6 text-end">
+                        <h4>INVOICE</h4>
+                        <p class="mb-1"><strong>Invoice #:</strong> INV-<span th:text="${rental.rentalId}">0</span></p>
+                        <p class="mb-1"><strong>Date:</strong> <span th:text="${#temporals.format(rental.createdAt, 'dd-MMM-yyyy')}">Date</span></p>
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <h6>Bill To:</h6>
+                        <p class="mb-1 fw-bold" th:text="${rental.customer.fullName}">Customer</p>
+                        <p class="mb-1" th:text="${rental.customer.email}">Email</p>
+                        <p class="mb-1" th:text="${rental.customer.phone}">Phone</p>
+                    </div>
+                    <div class="col-6 text-end">
+                        <p class="mb-1"><strong>Booking ID:</strong> #<span th:text="${rental.rentalId}">0</span></p>
+                        <p class="mb-1"><strong>Status:</strong> <span class="badge bg-success" th:text="${rental.rentalStatus}">Status</span></p>
+                    </div>
+                </div>
+
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Description</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <strong th:text="${rental.vehicle.vehicleName}">Vehicle</strong><br>
+                                <small class="text-muted" th:text="${'Reg: ' + rental.vehicle.vehicleNumber + ' | ' + rental.pickupDate + ' to ' + rental.returnDate + ' (' + rental.numberOfDays + ' days)'}">Details</small>
+                            </td>
+                            <td class="text-end"><i class="bi bi-currency-rupee"></i><span th:text="${rental.baseAmount}">0</span></td>
+                        </tr>
+                        <tr>
+                            <td>Discount</td>
+                            <td class="text-end text-success">-<i class="bi bi-currency-rupee"></i><span th:text="${rental.discount}">0</span></td>
+                        </tr>
+                        <tr>
+                            <td>Tax (18% GST)</td>
+                            <td class="text-end"><i class="bi bi-currency-rupee"></i><span th:text="${rental.tax}">0</span></td>
+                        </tr>
+                        <tr>
+                            <td>Security Deposit (Refundable)</td>
+                            <td class="text-end"><i class="bi bi-currency-rupee"></i><span th:text="${rental.securityDeposit}">0</span></td>
+                        </tr>
+                        <tr class="fw-bold">
+                            <td>Total</td>
+                            <td class="text-end"><i class="bi bi-currency-rupee"></i><span th:text="${rental.totalAmount}">0</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="row mt-4">
+                    <div class="col-6">
+                        <p class="mb-1"><strong>Payment Status:</strong> <span class="badge bg-success" th:text="${rental.paymentStatus}">Paid</span></p>
+                        <p class="mb-1"><strong>Transaction ID:</strong> <span th:text="${rental.paymentStatus.name() == 'SUCCESS' ? 'DEMO-XXXXXXXX' : 'N/A'}">TXN</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

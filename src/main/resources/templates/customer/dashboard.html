@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2><i class="bi bi-speedometer2 me-2"></i>Customer Dashboard</h2>
+            <span class="text-muted">Welcome, <span th:text="${user.fullName}">User</span>!</span>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card bg-primary text-white shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">Total Bookings</h6>
+                                <h3 th:text="${totalBookings}">0</h3>
+                            </div>
+                            <i class="bi bi-calendar-check display-4 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-success text-white shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">Active Rental</h6>
+                                <h3 th:text="${activeRental}">0</h3>
+                            </div>
+                            <i class="bi bi-car-front display-4 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-info text-white shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">Completed</h6>
+                                <h3 th:text="${completedRentals}">0</h3>
+                            </div>
+                            <i class="bi bi-check-circle display-4 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card bg-warning text-dark shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="card-title">Total Spent</h6>
+                                <h3><i class="bi bi-currency-rupee"></i><span th:text="${totalSpent}">0</span></h3>
+                            </div>
+                            <i class="bi bi-wallet display-4 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Recent Bookings</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Vehicle</th>
+                                        <th>Pickup</th>
+                                        <th>Return</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="rental : ${recentBookings}">
+                                        <td th:text="${rental.vehicle.vehicleName}">Vehicle</td>
+                                        <td th:text="${rental.pickupDate}">Date</td>
+                                        <td th:text="${rental.returnDate}">Date</td>
+                                        <td><i class="bi bi-currency-rupee"></i><span th:text="${rental.totalAmount}">0</span></td>
+                                        <td><span class="badge" th:classappend="${rental.rentalStatus.name() == 'CONFIRMED' ? 'bg-success' : (rental.rentalStatus.name() == 'ACTIVE' ? 'bg-primary' : (rental.rentalStatus.name() == 'COMPLETED' ? 'bg-info' : 'bg-warning'))}" th:text="${rental.rentalStatus}">Status</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div th:if="${#lists.isEmpty(recentBookings)}" class="text-center py-3 text-muted">
+                            No bookings yet. <a th:href="@{/customer/vehicles}">Browse vehicles</a> to make your first booking.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white">
+                        <h5 class="mb-0"><i class="bi bi-lightning me-2"></i>Quick Actions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <a th:href="@{/customer/vehicles}" class="btn btn-outline-primary">
+                                <i class="bi bi-search me-2"></i>Search Vehicles
+                            </a>
+                            <a th:href="@{/customer/bookings}" class="btn btn-outline-secondary">
+                                <i class="bi bi-list me-2"></i>View All Bookings
+                            </a>
+                            <a th:href="@{/customer/payments}" class="btn btn-outline-success">
+                                <i class="bi bi-credit-card me-2"></i>Payment History
+                            </a>
+                            <a th:href="@{/customer/profile}" class="btn btn-outline-info">
+                                <i class="bi bi-person me-2"></i>My Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

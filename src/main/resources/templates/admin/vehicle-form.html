@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Vehicle Form')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-4">
+        <h2 class="mb-4">
+            <i class="bi" th:classappend="${vehicleDto.vehicleId} ? 'bi-pencil' : 'bi-plus-circle'"></i>
+            <span th:text="${vehicleDto.vehicleId} ? 'Edit Vehicle' : 'Add Vehicle'">Vehicle Form</span>
+        </h2>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <form th:action="@{${vehicleDto.vehicleId} ? '/admin/vehicles/edit/' + ${vehicleDto.vehicleId} : '/admin/vehicles/add'}"
+                      th:object="${vehicleDto}" method="post">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Vehicle Number</label>
+                            <input type="text" th:field="*{vehicleNumber}" class="form-control" placeholder="e.g., KA-01-AB-1234">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('vehicleNumber')}" th:errors="*{vehicleNumber}"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Vehicle Name</label>
+                            <input type="text" th:field="*{vehicleName}" class="form-control" placeholder="e.g., Swift">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('vehicleName')}" th:errors="*{vehicleName}"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Brand</label>
+                            <input type="text" th:field="*{brand}" class="form-control" placeholder="e.g., Maruti">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('brand')}" th:errors="*{brand}"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Model</label>
+                            <input type="text" th:field="*{model}" class="form-control" placeholder="e.g., VDI">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('model')}" th:errors="*{model}"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Vehicle Type</label>
+                            <select th:field="*{vehicleType}" class="form-select">
+                                <option th:each="t : ${vehicleTypes}" th:value="${t}" th:text="${t}">Type</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Fuel Type</label>
+                            <select th:field="*{fuelType}" class="form-select">
+                                <option th:each="f : ${fuelTypes}" th:value="${f}" th:text="${f}">Fuel</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Transmission</label>
+                            <select th:field="*{transmission}" class="form-select">
+                                <option th:each="t : ${transmissions}" th:value="${t}" th:text="${t}">Transmission</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <label class="form-label">Seating Capacity</label>
+                            <input type="number" th:field="*{seatingCapacity}" class="form-control" min="1">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('seatingCapacity')}" th:errors="*{seatingCapacity}"></div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Rent Per Day (₹)</label>
+                            <input type="number" th:field="*{rentPerDay}" class="form-control" step="0.01">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('rentPerDay')}" th:errors="*{rentPerDay}"></div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Security Deposit (₹)</label>
+                            <input type="number" th:field="*{securityDeposit}" class="form-control" step="0.01">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Location</label>
+                            <input type="text" th:field="*{location}" class="form-control" placeholder="e.g., Bangalore">
+                            <div class="text-danger small" th:if="${#fields.hasErrors('location')}" th:errors="*{location}"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Image URL</label>
+                        <input type="text" th:field="*{imageUrl}" class="form-control" placeholder="https://...">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea th:field="*{description}" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select th:field="*{status}" class="form-select">
+                            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}">Status</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check-circle me-2"></i>
+                        <span th:text="${vehicleDto.vehicleId} ? 'Update Vehicle' : 'Add Vehicle'}">Save</span>
+                    </button>
+                    <a th:href="@{/admin/vehicles}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

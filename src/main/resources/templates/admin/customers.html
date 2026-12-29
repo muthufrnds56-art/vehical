@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Customers')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-4">
+        <h2 class="mb-4"><i class="bi bi-people me-2"></i>Manage Customers</h2>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Status</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="customer : ${customers}">
+                                <td th:text="${customer.id}">1</td>
+                                <td th:text="${customer.fullName}">Name</td>
+                                <td th:text="${customer.email}">Email</td>
+                                <td th:text="${customer.phone}">Phone</td>
+                                <td th:text="${customer.address}">Address</td>
+                                <td><span class="badge" th:classappend="${customer.active} ? 'bg-success' : 'bg-danger'}" th:text="${customer.active} ? 'Active' : 'Inactive'">Status</span></td>
+                                <td th:text="${#temporals.format(customer.createdAt, 'dd-MMM-yyyy')}">Date</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

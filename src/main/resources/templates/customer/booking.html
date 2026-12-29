@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Book Vehicle')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-4">
+        <h2 class="mb-4"><i class="bi bi-calendar-check me-2"></i>Book Vehicle</h2>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <div th:if="${error}" class="alert alert-danger">
+                            <i class="bi bi-exclamation-triangle me-2"></i><span th:text="${error}">Error</span>
+                        </div>
+
+                        <form th:action="@{/customer/book}" th:object="${bookingDto}" method="post">
+                            <input type="hidden" th:field="*{vehicleId}" th:value="${vehicle.vehicleId}">
+
+                            <div class="mb-3">
+                                <label class="form-label">Vehicle</label>
+                                <input type="text" class="form-control" th:value="${vehicle.vehicleName + ' (' + vehicle.vehicleNumber + ')'}" readonly>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Pickup Date</label>
+                                    <input type="date" th:field="*{pickupDate}" class="form-control">
+                                    <div class="text-danger small" th:if="${#fields.hasErrors('pickupDate')}" th:errors="*{pickupDate}"></div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Return Date</label>
+                                    <input type="date" th:field="*{returnDate}" class="form-control">
+                                    <div class="text-danger small" th:if="${#fields.hasErrors('returnDate')}" th:errors="*{returnDate}"></div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Pickup Location</label>
+                                    <input type="text" th:field="*{pickupLocation}" class="form-control" th:value="${vehicle.location}">
+                                    <div class="text-danger small" th:if="${#fields.hasErrors('pickupLocation')}" th:errors="*{pickupLocation}"></div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Return Location</label>
+                                    <input type="text" th:field="*{returnLocation}" class="form-control" th:value="${vehicle.location}">
+                                    <div class="text-danger small" th:if="${#fields.hasErrors('returnLocation')}" th:errors="*{returnLocation}"></div>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-info">
+                                <p class="mb-1"><strong>Rent Per Day:</strong> <i class="bi bi-currency-rupee"></i><span th:text="${vehicle.rentPerDay}">0</span></p>
+                                <p class="mb-0"><strong>Security Deposit:</strong> <i class="bi bi-currency-rupee"></i><span th:text="${vehicle.securityDeposit}">0</span></p>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle me-2"></i>Confirm Booking
+                            </button>
+                            <a th:href="@{/vehicles}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <img th:src="${vehicle.imageUrl}" class="card-img-top" alt="Vehicle">
+                    <div class="card-body">
+                        <h5 th:text="${vehicle.vehicleName}">Vehicle</h5>
+                        <p class="text-muted" th:text="${vehicle.brand + ' ' + vehicle.model}">Brand Model</p>
+                        <p class="small" th:text="${vehicle.description}">Description</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Payments')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-4">
+        <h2 class="mb-4"><i class="bi bi-credit-card me-2"></i>Payment Management</h2>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Transaction ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Method</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="payment : ${payments}">
+                                <td th:text="${payment.paymentId}">1</td>
+                                <td th:text="${payment.transactionId}">TXN123</td>
+                                <td th:text="${payment.rental.customer.fullName}">Customer</td>
+                                <td><i class="bi bi-currency-rupee"></i><span th:text="${payment.amount}">0</span></td>
+                                <td th:text="${payment.paymentMethod}">Method</td>
+                                <td th:text="${#temporals.format(payment.paymentDate, 'dd-MMM-yyyy HH:mm')}">Date</td>
+                                <td><span class="badge" th:classappend="${payment.paymentStatus.name() == 'SUCCESS' ? 'bg-success' : (payment.paymentStatus.name() == 'REFUNDED' ? 'bg-info' : 'bg-warning')}" th:text="${payment.paymentStatus}">Status</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div th:if="${#lists.isEmpty(payments)}" class="text-center py-3 text-muted">
+                    No payments found.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

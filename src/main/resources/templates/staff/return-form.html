@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Process Return')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-4">
+        <h2 class="mb-4"><i class="bi bi-arrow-return-left me-2"></i>Process Vehicle Return</h2>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="mb-3">Rental Details</h5>
+                        <div class="row mb-2">
+                            <div class="col-4 text-muted">Customer:</div>
+                            <div class="col-8 fw-bold" th:text="${rental.customer.fullName}">Customer</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-4 text-muted">Vehicle:</div>
+                            <div class="col-8 fw-bold" th:text="${rental.vehicle.vehicleName}">Vehicle</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-4 text-muted">Expected Return:</div>
+                            <div class="col-8 fw-bold" th:text="${rental.returnDate}">Date</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-4 text-muted">Base Amount:</div>
+                            <div class="col-8"><i class="bi bi-currency-rupee"></i><span th:text="${rental.totalAmount}">0</span></div>
+                        </div>
+
+                        <hr>
+
+                        <form th:action="@{/staff/returns/{id}(id=${rental.rentalId})}" method="post">
+                            <h5 class="mb-3">Return Details</h5>
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Actual Return Date</label>
+                                    <input type="date" name="actualReturnDate" class="form-control" th:value="${rental.returnDate}" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label">Fuel Level</label>
+                                    <select name="fuelLevel" class="form-select">
+                                        <option value="Full">Full</option>
+                                        <option value="3/4">3/4</option>
+                                        <option value="1/2">1/2</option>
+                                        <option value="1/4">1/4</option>
+                                        <option value="Empty">Empty</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Vehicle Condition</label>
+                                <select name="condition" class="form-select" required>
+                                    <option value="Good">Good</option>
+                                    <option value="Minor Scratches">Minor Scratches</option>
+                                    <option value="Damaged">Damaged</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Damage Details (if any)</label>
+                                <textarea name="damageDetails" class="form-control" rows="2"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Additional Charges (₹)</label>
+                                <input type="number" name="additionalCharges" class="form-control" step="0.01" value="0">
+                            </div>
+
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                Late fee: <i class="bi bi-currency-rupee"></i>750 per day after expected return date.
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle me-2"></i>Complete Return
+                            </button>
+                            <a th:href="@{/staff/returns}" class="btn btn-outline-secondary ms-2">Cancel</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

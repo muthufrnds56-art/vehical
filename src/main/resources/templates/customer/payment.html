@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Payment')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-4">
+        <h2 class="mb-4"><i class="bi bi-credit-card me-2"></i>Make Payment</h2>
+
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h5 class="mb-3">Booking Summary</h5>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Vehicle:</div>
+                            <div class="col-6 fw-bold" th:text="${rental.vehicle.vehicleName}">Vehicle</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Pickup Date:</div>
+                            <div class="col-6 fw-bold" th:text="${rental.pickupDate}">Date</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Return Date:</div>
+                            <div class="col-6 fw-bold" th:text="${rental.returnDate}">Date</div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Rental Days:</div>
+                            <div class="col-6 fw-bold" th:text="${rental.numberOfDays}">0</div>
+                        </div>
+                        <hr>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Base Rent:</div>
+                            <div class="col-6"><i class="bi bi-currency-rupee"></i><span th:text="${rental.baseAmount}">0</span></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Discount:</div>
+                            <div class="col-6 text-success">-<i class="bi bi-currency-rupee"></i><span th:text="${rental.discount}">0</span></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Tax (18%):</div>
+                            <div class="col-6"><i class="bi bi-currency-rupee"></i><span th:text="${rental.tax}">0</span></div>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col-6 text-muted">Security Deposit:</div>
+                            <div class="col-6"><i class="bi bi-currency-rupee"></i><span th:text="${rental.securityDeposit}">0</span></div>
+                        </div>
+                        <hr>
+                        <div class="row mb-3">
+                            <div class="col-6 fw-bold">Total Amount:</div>
+                            <div class="col-6 fw-bold text-primary"><i class="bi bi-currency-rupee"></i><span th:text="${rental.totalAmount}">0</span></div>
+                        </div>
+
+                        <form th:action="@{/customer/pay/{id}(id=${rental.rentalId})}" method="post">
+                            <h5 class="mb-3">Select Payment Method</h5>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-3" th:each="method : ${methods}">
+                                    <div class="form-check payment-method-card">
+                                        <input class="form-check-input" type="radio" name="method" th:id="${method}" th:value="${method}" th:required="true">
+                                        <label class="form-check-label w-100 text-center" th:for="${method}">
+                                            <i class="bi" th:classappend="${method.name() == 'UPI' ? 'bi-phone' : (method.name() == 'CREDIT_CARD' ? 'bi-credit-card' : (method.name() == 'DEBIT_CARD' ? 'bi-credit-card-2-front' : 'bi-cash'))}"></i>
+                                            <span th:text="${#strings.replace(method.name(), '_', ' ')}">Method</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-lock me-2"></i>Pay <i class="bi bi-currency-rupee"></i><span th:text="${rental.totalAmount}">0</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Rental Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <div class="preview-banner py-2 text-center">
+        <div class="container">
+            <i class="bi bi-info-circle me-1"></i>
+            Interactive static preview of the <strong>Spring Boot</strong> app hosted on GitHub Pages.
+            <a href="https://github.com/muthufrnds56-art/vehical" class="text-info text-decoration-underline ms-1" target="_blank" rel="noopener">View Source &amp; Run Locally</a>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                <i class="bi bi-car-front-fill me-2"></i>Vehicle Rental
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home"><i class="bi bi-house me-1"></i>Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#vehicles"><i class="bi bi-car-front me-1"></i>Vehicles</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about"><i class="bi bi-info-circle me-1"></i>About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact"><i class="bi bi-envelope me-1"></i>Contact</a></li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-outline-light btn-sm ms-lg-2 px-3" href="#demo-accounts">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Demo Info
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="container">
+                <div class="row align-items-center min-vh-75">
+                    <div class="col-lg-7">
+                        <h1 class="display-4 fw-bold text-white mb-4">Rent Your Dream Vehicle Today</h1>
+                        <p class="lead text-white-50 mb-4">Choose from our wide range of cars, SUVs, bikes, and more. Affordable prices, easy booking, and 24/7 support.</p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#vehicles" class="btn btn-primary btn-lg px-4">
+                                <i class="bi bi-search me-2"></i>Browse Vehicles
+                            </a>
+                            <a href="https://github.com/muthufrnds56-art/vehical" class="btn btn-outline-light btn-lg px-4" target="_blank" rel="noopener">
+                                <i class="bi bi-github me-2"></i>Source Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5">
+            <div class="container">
+                <h2 class="text-center mb-5">Why Choose Us?</h2>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-shield-check text-primary display-4 mb-3"></i>
+                                <h5>Safe &amp; Secure</h5>
+                                <p class="text-muted">All vehicles are regularly sanitized and maintained for your safety.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-currency-rupee text-success display-4 mb-3"></i>
+                                <h5>Best Prices</h5>
+                                <p class="text-muted">Competitive pricing with no hidden charges. Transparent billing.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border-0 shadow-sm text-center p-4">
+                            <div class="card-body">
+                                <i class="bi bi-headset text-info display-4 mb-3"></i>
+                                <h5>24/7 Support</h5>
+                                <p class="text-muted">Round the clock customer support for all your queries and issues.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-5 bg-light">
+            <div class="container">
+                <h2 class="text-center mb-5">Featured Vehicles</h2>
+                <div id="featuredGrid" class="row g-4"></div>
+                <div class="text-center mt-4">
+                    <a href="#vehicles" class="btn btn-primary">View All Vehicles</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="vehicles" class="py-5">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+                    <h2 class="mb-0"><i class="bi bi-car-front me-2"></i>Available Vehicles</h2>
+                    <span id="resultsCount" class="text-muted small"></span>
+                </div>
+
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <form id="filterForm" class="row g-3">
+                            <div class="col-md-3">
+                                <input type="text" id="filterQuery" class="form-control" placeholder="Search by name, brand, or city">
+                            </div>
+                            <div class="col-md-2">
+                                <select id="filterType" class="form-select">
+                                    <option value="">All Types</option>
+                                    <option value="CAR">CAR</option>
+                                    <option value="SUV">SUV</option>
+                                    <option value="SEDAN">SEDAN</option>
+                                    <option value="BIKE">BIKE</option>
+                                    <option value="SCOOTER">SCOOTER</option>
+                                    <option value="VAN">VAN</option>
+                                    <option value="LUXURY">LUXURY</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <select id="filterFuel" class="form-select">
+                                    <option value="">All Fuels</option>
+                                    <option value="PETROL">PETROL</option>
+                                    <option value="DIESEL">DIESEL</option>
+                                    <option value="ELECTRIC">ELECTRIC</option>
+                                    <option value="CNG">CNG</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <select id="filterTransmission" class="form-select">
+                                    <option value="">All Transmissions</option>
+                                    <option value="MANUAL">MANUAL</option>
+                                    <option value="AUTOMATIC">AUTOMATIC</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select id="filterLocation" class="form-select">
+                                    <option value="">All Locations</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <input type="number" id="filterMinPrice" class="form-control" placeholder="Min &#8377;/day" min="0">
+                            </div>
+                            <div class="col-md-2">
+                                <input type="number" id="filterMaxPrice" class="form-control" placeholder="Max &#8377;/day" min="0">
+                            </div>
+                            <div class="col-md-8 d-flex gap-2 justify-content-md-end">
+                                <button type="submit" class="btn btn-primary"><i class="bi bi-search me-1"></i>Apply Filters</button>
+                                <button type="button" class="btn btn-outline-secondary" onclick="resetFilters()"><i class="bi bi-arrow-counterclockwise me-1"></i>Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="vehiclesGrid" class="row g-4"></div>
+
+                <div id="noResults" class="text-center py-5 d-none">
+                    <i class="bi bi-search display-1 text-muted"></i>
+                    <h4 class="mt-3 text-muted">No vehicles found</h4>
+                    <p class="text-muted">Try adjusting your search filters.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-5 bg-light">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <h2 class="mb-4 text-center">About Vehicle Rental Management System</h2>
+                        <div class="card shadow-sm">
+                            <div class="card-body p-4">
+                                <h5 class="text-primary">Our Mission</h5>
+                                <p>Vehicle Rental Management System is a comprehensive web-based platform designed to simplify the process of renting vehicles. Our mission is to provide a seamless, secure, and efficient vehicle rental experience for customers while empowering administrators with powerful management tools.</p>
+
+                                <h5 class="text-primary mt-4">Key Features</h5>
+                                <ul>
+                                    <li>Wide range of vehicles: Cars, SUVs, Sedans, Bikes, Scooters, Vans, and Luxury vehicles</li>
+                                    <li>Real-time vehicle availability checking</li>
+                                    <li>Secure online booking and payment</li>
+                                    <li>Role-based access for Customers, Staff, and Administrators</li>
+                                    <li>Comprehensive admin dashboard with reports and analytics</li>
+                                    <li>Vehicle maintenance tracking</li>
+                                    <li>Invoice generation</li>
+                                </ul>
+
+                                <h5 class="text-primary mt-4">Technology Stack</h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p class="mb-2"><strong>Frontend:</strong> HTML5, CSS3, JavaScript, Bootstrap 5, Thymeleaf</p>
+                                        <p class="mb-2"><strong>Backend:</strong> Java 8+, Spring Boot 2.7.18, Spring MVC, Spring Data JPA</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p class="mb-2"><strong>Database:</strong> MySQL 8 / H2 (dev profile)</p>
+                                        <p class="mb-2"><strong>Security:</strong> Spring Security with BCrypt</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="demo-accounts" class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <div class="card shadow-sm border-primary">
+                            <div class="card-body p-4">
+                                <h4 class="text-primary mb-3"><i class="bi bi-terminal me-2"></i>Run the Full Spring Boot App Locally</h4>
+                                <p class="text-muted">GitHub Pages serves this static frontend preview. To use authentication, bookings, payments, staff returns, and admin analytics, clone the repo and run it with Maven:</p>
+                                <pre class="bg-dark text-light p-3 rounded"><code>git clone https://github.com/muthufrnds56-art/vehical.git
+cd vehical
+mvn spring-boot:run -Dspring-boot.run.profiles=dev</code></pre>
+                                <h6 class="fw-bold mt-3">Seeded Demo Credentials</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered mb-0">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Role</th>
+                                                <th>Email</th>
+                                                <th>Password</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td>Admin</td><td><code>admin@vehiclerental.com</code></td><td><code>Admin@123</code></td></tr>
+                                            <tr><td>Staff</td><td><code>staff@vehiclerental.com</code></td><td><code>Staff@123</code></td></tr>
+                                            <tr><td>Customer</td><td><code>aarav@gmail.com</code></td><td><code>Customer@123</code></td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-5 bg-light">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto">
+                        <h2 class="mb-4 text-center">Contact Us</h2>
+                        <div class="card shadow-sm">
+                            <div class="card-body p-4">
+                                <div class="row">
+                                    <div class="col-md-6 mb-4 mb-md-0">
+                                        <h5 class="text-primary">Get In Touch</h5>
+                                        <p class="text-muted">Have questions? We'd love to hear from you.</p>
+                                        <div class="mb-3">
+                                            <i class="bi bi-geo-alt text-primary me-2"></i>
+                                            <strong>Address:</strong><br>
+                                            <span class="ms-4">123, Tech Park, Bangalore, Karnataka 560001</span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <i class="bi bi-envelope text-primary me-2"></i>
+                                            <strong>Email:</strong><br>
+                                            <span class="ms-4">info@vehiclerental.com</span>
+                                        </div>
+                                        <div class="mb-3">
+                                            <i class="bi bi-telephone text-primary me-2"></i>
+                                            <strong>Phone:</strong><br>
+                                            <span class="ms-4">+91 98765 43210</span>
+                                        </div>
+                                        <div>
+                                            <i class="bi bi-clock text-primary me-2"></i>
+                                            <strong>Working Hours:</strong><br>
+                                            <span class="ms-4">Mon - Sat: 8:00 AM - 10:00 PM</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5 class="text-primary">Send Message</h5>
+                                        <form id="contactForm">
+                                            <div class="mb-3">
+                                                <input type="text" class="form-control" placeholder="Your Name" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <input type="email" class="form-control" placeholder="Your Email" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <textarea class="form-control" rows="4" placeholder="Your Message" required></textarea>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">Send Message</button>
+                                        </form>
+                                        <div id="contactFeedback"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal fade" id="vehicleModal" tabindex="-1" aria-labelledby="modalVehicleName" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title mb-0" id="modalVehicleName">Vehicle</h5>
+                        <small class="text-muted" id="modalVehicleSubtitle"></small>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <img id="modalVehicleImage" src="" alt="Vehicle" class="modal-vehicle-img mb-3">
+                            <p id="modalDescription" class="text-muted mb-2"></p>
+                            <div class="small">
+                                <div class="row mb-1"><div class="col-6 text-muted">Type:</div><div class="col-6 fw-bold" id="modalType"></div></div>
+                                <div class="row mb-1"><div class="col-6 text-muted">Fuel:</div><div class="col-6 fw-bold" id="modalFuel"></div></div>
+                                <div class="row mb-1"><div class="col-6 text-muted">Transmission:</div><div class="col-6 fw-bold" id="modalTransmission"></div></div>
+                                <div class="row mb-1"><div class="col-6 text-muted">Seats:</div><div class="col-6 fw-bold" id="modalSeats"></div></div>
+                                <div class="row mb-1"><div class="col-6 text-muted">Location:</div><div class="col-6 fw-bold" id="modalLocation"></div></div>
+                                <div class="row mb-1"><div class="col-6 text-muted">Security Deposit:</div><div class="col-6 fw-bold">&#8377;<span id="modalDeposit"></span></div></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <h4 class="text-primary mb-3">
+                                <i class="bi bi-currency-rupee"></i><span id="modalRent"></span>
+                                <small class="text-muted fs-6">/day</small>
+                            </h4>
+                            <h6 class="fw-bold mb-2">Rent Calculator</h6>
+                            <div class="mb-2">
+                                <label for="pickupDate" class="form-label small mb-1">Pickup Date</label>
+                                <input type="date" id="pickupDate" class="form-control form-control-sm">
+                            </div>
+                            <div class="mb-3">
+                                <label for="returnDate" class="form-label small mb-1">Return Date</label>
+                                <input type="date" id="returnDate" class="form-control form-control-sm">
+                            </div>
+                            <div id="priceDisplay"></div>
+                            <button type="button" class="btn btn-primary w-100 mt-3" onclick="simulateBooking()">
+                                <i class="bi bi-calendar-check me-2"></i>Simulate Booking
+                            </button>
+                            <div id="bookingFeedback"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5><i class="bi bi-car-front-fill me-2"></i>Vehicle Rental</h5>
+                    <p class="small mb-0">Your trusted partner for affordable and reliable vehicle rentals.</p>
+                </div>
+                <div class="col-md-4 mb-3 mb-md-0">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled mb-0">
+                        <li><a class="text-light text-decoration-none" href="#vehicles">Browse Vehicles</a></li>
+                        <li><a class="text-light text-decoration-none" href="#about">About Us</a></li>
+                        <li><a class="text-light text-decoration-none" href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <p class="small mb-1"><i class="bi bi-geo-alt me-2"></i>Bangalore, Karnataka, India</p>
+                    <p class="small mb-1"><i class="bi bi-envelope me-2"></i>info@vehiclerental.com</p>
+                    <p class="small mb-0"><i class="bi bi-telephone me-2"></i>+91 98765 43210</p>
+                </div>
+            </div>
+            <hr class="border-secondary">
+            <p class="text-center small mb-0">&copy; 2026 Vehicle Rental Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-75">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-white mb-4">Rent Your Dream Vehicle Today</h1>
+                    <p class="lead text-white-50 mb-4">Choose from our wide range of cars, SUVs, bikes, and more. Affordable prices, easy booking, and 24/7 support.</p>
+                    <div class="d-flex gap-3">
+                        <a th:href="@{/vehicles}" class="btn btn-primary btn-lg px-4">
+                            <i class="bi bi-search me-2"></i>Browse Vehicles
+                        </a>
+                        <a th:href="@{/register}" class="btn btn-outline-light btn-lg px-4" sec:authorize="!isAuthenticated()">
+                            <i class="bi bi-person-plus me-2"></i>Sign Up
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Why Choose Us?</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-shield-check text-primary display-4 mb-3"></i>
+                            <h5>Safe & Secure</h5>
+                            <p class="text-muted">All vehicles are regularly sanitized and maintained for your safety.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-currency-rupee text-success display-4 mb-3"></i>
+                            <h5>Best Prices</h5>
+                            <p class="text-muted">Competitive pricing with no hidden charges. Transparent billing.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center p-4">
+                        <div class="card-body">
+                            <i class="bi bi-headset text-info display-4 mb-3"></i>
+                            <h5>24/7 Support</h5>
+                            <p class="text-muted">Round the clock customer support for all your queries and issues.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">Featured Vehicles</h2>
+            <div class="row g-4">
+                <div class="col-md-4" th:each="vehicle : ${vehicles}" th:if="${vehicleStat.index < 6}">
+                    <div class="card h-100 shadow-sm">
+                        <img th:src="${vehicle.imageUrl}" class="card-img-top" alt="Vehicle" style="height: 200px; object-fit: cover;">
+                        <div class="card-body">
+                            <h5 class="card-title" th:text="${vehicle.vehicleName}">Vehicle Name</h5>
+                            <p class="text-muted mb-2">
+                                <span class="badge bg-secondary me-1" th:text="${vehicle.vehicleType}">Type</span>
+                                <span class="badge bg-info" th:text="${vehicle.fuelType}">Fuel</span>
+                            </p>
+                            <p class="fw-bold text-primary mb-2">
+                                <i class="bi bi-currency-rupee"></i><span th:text="${vehicle.rentPerDay}">0</span>/day
+                            </p>
+                            <a th:href="@{/vehicles/{id}(id=${vehicle.vehicleId})}" class="btn btn-outline-primary btn-sm">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a th:href="@{/vehicles}" class="btn btn-primary">View All Vehicles</a>
+            </div>
+        </div>
+    </section>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>

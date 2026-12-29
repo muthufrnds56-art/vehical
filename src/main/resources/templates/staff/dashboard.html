@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Staff Dashboard')}"></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <div class="container py-4">
+        <h2 class="mb-4"><i class="bi bi-speedometer2 me-2"></i>Staff Dashboard</h2>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card bg-primary text-white shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6>Total Bookings</h6>
+                                <h3 th:text="${totalBookings}">0</h3>
+                            </div>
+                            <i class="bi bi-calendar-check display-4 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-warning text-dark shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6>Pending Pickups</h6>
+                                <h3 th:text="${pendingPickups}">0</h3>
+                            </div>
+                            <i class="bi bi-hourglass-split display-4 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card bg-success text-white shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6>Active Rentals</h6>
+                                <h3 th:text="${activeRentals}">0</h3>
+                            </div>
+                            <i class="bi bi-car-front display-4 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0"><i class="bi bi-clock-history me-2"></i>Recent Rentals</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Customer</th>
+                                <th>Vehicle</th>
+                                <th>Pickup</th>
+                                <th>Return</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="rental : ${recentRentals}">
+                                <td th:text="${rental.rentalId}">1</td>
+                                <td th:text="${rental.customer.fullName}">Customer</td>
+                                <td th:text="${rental.vehicle.vehicleName}">Vehicle</td>
+                                <td th:text="${rental.pickupDate}">Date</td>
+                                <td th:text="${rental.returnDate}">Date</td>
+                                <td><span class="badge" th:classappend="${rental.rentalStatus.name() == 'CONFIRMED' ? 'bg-success' : (rental.rentalStatus.name() == 'ACTIVE' ? 'bg-primary' : 'bg-warning')}" th:text="${rental.rentalStatus}">Status</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <th:block th:replace="~{fragments :: scripts}"></th:block>
+</body>
+</html>
